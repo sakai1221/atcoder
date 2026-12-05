@@ -1,17 +1,10 @@
 #pragma once
-// Debug output to stderr, for local builds only.
-// template.cpp includes this under `#ifdef LOCAL` (only the local build passes -DLOCAL),
-// so on AtCoder `debug(...)` expands to nothing and this file is not needed.
-//
-//   debug(x);            // [L12] x = 5
-//   debug(v, st, mp);    // [L13] v = [1, 2, 3] | st = {1, 2} | mp = {1: 10, 2: 20}
-//
-//   dassert(0 <= p && p < n);        // false なら行番号と条件式を表示して止まる (RE)
-//   dassert(len > 0, i, a[n], len);  // 止まるときに、後ろの変数の中身も表示する
-//   (手元専用。提出時は template.cpp の #else で何もしないマクロになる)
-//
-// Prints numbers, bool, char, strings, pair/tuple, any range (vector, set, map, ...)
-// nested to any depth, queue/stack/priority_queue, and atcoder::modint (via .val()).
+// デバッグ出力・手元専用の assert。標準エラー出力に出すので正誤判定に影響しない
+//   debug(x, ...)     : 変数名つきで中身を表示。例: debug(v, mp); → [L13] v = [1, 2, 3] | mp = {1: 10, 2: 20}
+//   dassert(cond, ...): cond が false なら行番号と条件式を表示して止まる (RE)。後ろに書いた変数の中身も表示する
+//                       例: dassert(0 <= p && p < n, p); → [L42] dassert failed: 0 <= p && p < n と p の値
+// 表示できるもの: 数・bool・char・文字列・pair / tuple・vector / set / map など (入れ子も可)・queue / stack / priority_queue・modint
+// 提出時: template.cpp が #ifdef LOCAL (手元のビルドだけ -DLOCAL) の中で include する。AtCoder では debug / dassert は何もしない行になる
 #include <bits/stdc++.h>
 
 namespace dbg {

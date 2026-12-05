@@ -25,6 +25,7 @@ using mint = modint1000000007;  // 998244353 の問題は modint998244353 に変
 // 探索: bs lb shaku cycle
 // グラフ: dfs bfs bfs01
 // 累積: cum cum2 imos imos2
+// DP: dp dp1
 //
 // [デバッグ] 手元だけ動く
 // debug(x, ...): 中身を表示
@@ -32,7 +33,7 @@ using mint = modint1000000007;  // 998244353 の問題は modint998244353 に変
 //
 // [ライブラリ] 下に #include
 // math/{comb,int,prime,base}.hpp
-// graph/{bfs,tree_diameter}.hpp
+// graph/{bfs,grid_bfs,dijkstra,tree_diameter}.hpp
 // string/rle.hpp
 
 int main() {
