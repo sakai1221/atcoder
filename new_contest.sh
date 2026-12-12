@@ -4,6 +4,7 @@
 # sample test cases into contest/<id>/<problem>/test/ via `oj`.
 # 問題ページが存在しない (404 など) 問題はディレクトリを作らずにエラーにする。
 # 問題を指定しないとき (a ~ h 全部) は、存在しない問題 (7 問のコンテストの h など) は飛ばすだけ。
+# SKIP_MISSING=1 なら、指定したときも同じ。
 set -e
 
 if [ -z "$1" ]; then
@@ -23,6 +24,8 @@ else
     PROBLEMS=("$@")
     EXPLICIT=1
 fi
+# SKIP_MISSING=1: 問題を指定しても、存在しない問題はエラーにせず飛ばす (new が裏で残りを準備するとき)
+[ "${SKIP_MISSING:-0}" = 1 ] && EXPLICIT=0
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE="$ROOT/template/template.cpp"
