@@ -1,6 +1,7 @@
 #!/bin/bash
 # 自作ライブラリの verify。library/test/*.cpp を bundle.py で展開してからビルドし、
 # 各ファイルの「// test: <dir>」に書いたサンプルでテストする。
+# 答えが複数ある問題は library/test/judge/<名前>.py (入力・出力・サンプルの答えのパスを受け取り、AC なら 0 で終わる) で判定する。
 #   bash library/test/run.sh                 # 全部
 #   bash library/test/run.sh typical90_003   # 指定したものだけ
 # 展開後のコードを library/ なしでビルドするので、展開 (s の提出時の処理) の確認も兼ねる。
@@ -27,7 +28,9 @@ for f in "${files[@]}"; do
     fi
     python3 "$ROOT/bundle.py" "$f" > "$work/$name.cpp" &&
     g++ -std=c++23 -O2 -Wall -Wextra -I "$ROOT/ac-library" "$work/$name.cpp" -o "$work/$name" &&
-    oj test -c "$work/$name" -d "$ROOT/$dir" > "$work/$name.log" 2>&1
+    judge=()
+    [ -f "$ROOT/library/test/judge/$name.py" ] && judge=(--judge-command "python3 $ROOT/library/test/judge/$name.py")
+    oj test -c "$work/$name" -d "$ROOT/$dir" "${judge[@]}" > "$work/$name.log" 2>&1
     if [ $? -eq 0 ]; then
         echo "  AC"
     else
