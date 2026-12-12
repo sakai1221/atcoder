@@ -22,7 +22,7 @@ using mint = modint1000000007;  // 998244353 の問題は modint998244353 に変
 // 出力: vout yn
 // ループ: rep bit bitif dir4
 // 全探索: perm comb bt
-// 探索: bs lb shaku cycle
+// 探索: bs lb shaku cycle dbl
 // グラフ: dfs bfs bfs01
 // 累積: cum cum2 imos imos2
 // DP: dp dp1
